@@ -13,8 +13,9 @@ app.post('/tenders/search', (req, res) => {
 
   const interactedTenderIds = new Set(interactions.map(i => i.tenderId));
   const filteredTenders = tenders.filter(t => !interactedTenderIds.has(t.id));
-  const results = filteredTenders.slice(skip, skip + take);
-  res.json({ pagination: { skip, take }, pendingInteractionCount: filteredTenders.length, results });
+  const sortedTenders = filteredTenders.sort((a, b) => new Date(b.publicationDate) - new Date(a.publicationDate))
+  const results = sortedTenders.slice(skip, skip + take);
+  res.json({ pagination: { skip, take }, pendingInteractionCount: sortedTenders.length, results });
 });
 
 app.post('/interactions/decisionStatus', (req, res) => {
