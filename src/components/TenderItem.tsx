@@ -5,10 +5,11 @@ import { useCallback } from "react"
 
 type TenderProps = {
     handleInteraction: (requestBody: PostDecisionStatusRequestBody) => Promise<void>
+    position: number
     tender: Tender
 }
 
-const TenderItem: React.FunctionComponent<TenderProps> = ({ handleInteraction, tender }) => {
+const TenderItem: React.FunctionComponent<TenderProps> = ({ handleInteraction, position, tender }) => {
     const { 
         buyerName, 
         cpvs, 
@@ -34,7 +35,7 @@ const TenderItem: React.FunctionComponent<TenderProps> = ({ handleInteraction, t
         <div className="p-5 bg-gray-100 border border-gray-400 rounded-2xl flex items-start justify-between gap-x-6">
             <div  className="flex flex-col gap-y-4">
                 <div className="flex flex-col items-start">
-                    <p className="text-sm text-blue-400 font-bold">{buyerName}</p>
+                    <p className="text-sm text-blue-400 font-bold">{position}. {buyerName}</p>
                     <p className="text-left">{title}</p>
                 </div>
 

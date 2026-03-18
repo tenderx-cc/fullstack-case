@@ -23,7 +23,7 @@ const TendersList: React.FunctionComponent<TendersListProps> = ({   }) => {
 
             const json = await res.json() as PostTenderSearchResponse
             setPendingInteractionCount(json.pendingInteractionCount)
-            setTenders(json.results)
+            setTenders((state) => [...state, ...json.results])
         } catch (error) {
             console.log('handle errors', { error })
         } finally {
@@ -33,7 +33,11 @@ const TendersList: React.FunctionComponent<TendersListProps> = ({   }) => {
 
     const handleInteraction = async (requestBody: PostDecisionStatusRequestBody): Promise<void> => {
             try {
-                const res = await fetch(`${baseApiUrl}/interactions/decisionStatus`, { body: JSON.stringify(requestBody), headers: {"Content-Type": "application/json", }, method: 'POST' })
+                const res = await fetch(`${baseApiUrl}/interactions/decisionStatus`, { 
+                    body: JSON.stringify(requestBody),
+                    headers: {"Content-Type": "application/json", },
+                    method: 'POST'
+                })
                 
                 if (!res.ok) {
                     console.log('Handle api response errors here')
@@ -55,8 +59,13 @@ const TendersList: React.FunctionComponent<TendersListProps> = ({   }) => {
             <>
                 <h2 className="text-blue-400 font-bold">Appels d'offres{pendingInteractionCount !== null ? `: ${pendingInteractionCount}` : ''}</h2>
                 <div className="flex flex-col gap-y-4">
-                    {tenders.map((tender) => <TenderItem key={tender.id} handleInteraction={handleInteraction} tender={tender} />)}
+                    {tenders.map((tender, index) => (
+                        <TenderItem key={tender.id} handleInteraction={handleInteraction} position={index + 1} tender={tender} />)
+                    )}
                 </div>
+                {pendingInteractionCount && tenders.length < pendingInteractionCount && (
+                    <button onClick={() => getTenders({ skip: tenders.length, take: 10, })}>Load more</button>
+                )}
             </>
         )}
     </div>
