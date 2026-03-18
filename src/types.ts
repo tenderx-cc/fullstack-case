@@ -83,7 +83,9 @@ export type PostTenderSearchResponse = {
     results: Tender[]
 }
 
+export type DecisionStatus = 'TO_ANALYZE' | 'REJECTED'
+
 export type PostDecisionStatusRequestBody = {
-    tenderId: string
-    decisionStatus: 'TO_ANALYZE' | 'REJECTED'
+    tenderId: number
+    decisionStatus: DecisionStatus
 }
